@@ -68,5 +68,23 @@
         "Content-Type": "application/json"
       }
     }
+  },
+  {
+    "id": "example-6",
+    "name": "cURL Import Example",
+    "urlPattern": "https://api.example.com/users",
+    "type": "request",
+    "action": "modify",
+    "enabled": true,
+    "requestModifications": {
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer your-token-here"
+      },
+      "body": {
+        "name": "John Doe",
+        "email": "john@example.com"
+      }
+    }
   }
 ]

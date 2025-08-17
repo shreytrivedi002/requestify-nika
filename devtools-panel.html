@@ -242,6 +242,152 @@
     .network-indicator.inactive {
       background: #dc3545;
     }
+
+    /* Rule Creation Tabs */
+    .rule-tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-weight: 500;
+      color: #666;
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active {
+      color: #4285f4;
+      border-bottom-color: #4285f4;
+    }
+
+    .tab-btn:hover {
+      color: #4285f4;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Network Requests */
+    .network-requests {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      background: #f8f9fa;
+    }
+
+    .network-request-item {
+      padding: 12px;
+      border-bottom: 1px solid #e0e0e0;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .network-request-item:hover {
+      background: #e9ecef;
+    }
+
+    .network-request-item.selected {
+      background: #4285f4;
+      color: white;
+    }
+
+    .request-method {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .request-method.get { background: #28a745; color: white; }
+    .request-method.post { background: #007bff; color: white; }
+    .request-method.put { background: #ffc107; color: black; }
+    .request-method.delete { background: #dc3545; color: white; }
+    .request-method.patch { background: #6f42c1; color: white; }
+
+    .request-url {
+      font-family: monospace;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .request-status {
+      float: right;
+      font-size: 11px;
+      color: #666;
+    }
+
+    .network-request-item.selected .request-status {
+      color: #fff;
+    }
+
+    .loading {
+      padding: 20px;
+      text-align: center;
+      color: #666;
+    }
+
+    /* Selected Request Details */
+    .selected-request {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .request-details {
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .detail-item strong {
+      color: #333;
+    }
+
+    /* cURL Import */
+    .curl-import {
+      margin-top: 20px;
+    }
+
+    .parsed-curl {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .curl-details {
+      margin-bottom: 20px;
+    }
+
+    /* Refresh Button */
+    .refresh-btn {
+      margin-bottom: 10px;
+    }
+
+    .refresh-btn .btn {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -260,35 +406,45 @@
     <div class="content">
       <div class="section">
         <h2>Add New Rule</h2>
-        <form id="ruleForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="ruleName">Rule Name</label>
-              <input type="text" id="ruleName" required>
-            </div>
-            <div class="form-group">
-              <label for="urlPattern">URL Pattern</label>
-              <input type="text" id="urlPattern" placeholder="*://api.example.com/*" required>
-            </div>
-          </div>
+        
+        <!-- Rule Creation Tabs -->
+        <div class="rule-tabs">
+          <button type="button" class="tab-btn active" data-tab="manual">Manual Rule</button>
+          <button type="button" class="tab-btn" data-tab="network">From Network Tab</button>
+          <button type="button" class="tab-btn" data-tab="curl">From cURL</button>
+        </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="ruleType">Type</label>
-              <select id="ruleType">
-                <option value="request">Request Only</option>
-                <option value="response">Response Only</option>
-                <option value="both">Both</option>
-              </select>
+        <!-- Manual Rule Tab -->
+        <div class="tab-content active" id="manual-tab">
+          <form id="ruleForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ruleName">Rule Name</label>
+                <input type="text" id="ruleName" required>
+              </div>
+              <div class="form-group">
+                <label for="urlPattern">URL Pattern</label>
+                <input type="text" id="urlPattern" placeholder="*://api.example.com/*" required>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="ruleAction">Action</label>
-              <select id="ruleAction">
-                <option value="modify">Modify</option>
-                <option value="block">Block</option>
-              </select>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ruleType">Type</label>
+                <select id="ruleType">
+                  <option value="request">Request Only</option>
+                  <option value="response">Response Only</option>
+                  <option value="both">Both</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ruleAction">Action</label>
+                <select id="ruleAction">
+                  <option value="modify">Modify</option>
+                  <option value="block">Block</option>
+                </select>
+              </div>
             </div>
-          </div>
 
           <div id="modificationFields" style="display: none;">
             <div class="modification-section">
@@ -312,9 +468,158 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary">Add Rule</button>
-        </form>
-      </div>
+                     <button type="submit" class="btn btn-primary">Add Rule</button>
+         </form>
+        </div>
+
+        <!-- Network Tab Selection -->
+        <div class="tab-content" id="network-tab">
+          <div class="network-selection">
+            <div class="refresh-btn">
+              <button type="button" class="btn btn-secondary" id="refreshNetworkRequests">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                  <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                </svg>
+                Refresh Requests
+              </button>
+            </div>
+            <div class="form-group">
+              <label>Select from Network Requests</label>
+              <div class="network-requests" id="networkRequests">
+                <div class="loading">Loading network requests...</div>
+              </div>
+            </div>
+            <div class="selected-request" id="selectedRequest" style="display: none;">
+              <h4>Selected Request</h4>
+              <div class="request-details">
+                <div class="detail-item">
+                  <strong>URL:</strong> <span id="selectedUrl"></span>
+                </div>
+                <div class="detail-item">
+                  <strong>Method:</strong> <span id="selectedMethod"></span>
+                </div>
+                <div class="detail-item">
+                  <strong>Status:</strong> <span id="selectedStatus"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="networkRuleName">Rule Name</label>
+                <input type="text" id="networkRuleName" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="networkRuleType">Type</label>
+                  <select id="networkRuleType">
+                    <option value="request">Request Only</option>
+                    <option value="response">Response Only</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="networkRuleAction">Action</label>
+                  <select id="networkRuleAction">
+                    <option value="modify">Modify</option>
+                    <option value="block">Block</option>
+                  </select>
+                </div>
+              </div>
+              <div id="networkModificationFields" style="display: none;">
+                <div class="modification-section">
+                  <h4>Request Modifications</h4>
+                  <div class="form-group">
+                    <label for="networkRequestHeaders">Headers (JSON)</label>
+                    <textarea id="networkRequestHeaders" placeholder='{"Content-Type": "application/json"}'></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="networkRequestBody">Body (JSON)</label>
+                    <textarea id="networkRequestBody" placeholder='{"key": "value"}'></textarea>
+                  </div>
+                </div>
+                <div class="modification-section">
+                  <h4>Response Modifications</h4>
+                  <div class="form-group">
+                    <label for="networkResponseHeaders">Headers (JSON)</label>
+                    <textarea id="networkResponseHeaders" placeholder='{"Access-Control-Allow-Origin": "*"}'></textarea>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="addNetworkRule">Add Rule from Network Request</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- cURL Import Tab -->
+        <div class="tab-content" id="curl-tab">
+          <div class="curl-import">
+            <div class="form-group">
+              <label for="curlInput">Paste cURL Command</label>
+              <textarea id="curlInput" placeholder="curl -X POST https://api.example.com/users -H 'Content-Type: application/json' -d '{\"name\": \"John\"}'" rows="6"></textarea>
+            </div>
+            <button type="button" class="btn btn-secondary" id="parseCurl">Parse cURL</button>
+            
+            <div class="parsed-curl" id="parsedCurl" style="display: none;">
+              <h4>Parsed Request</h4>
+              <div class="curl-details">
+                <div class="detail-item">
+                  <strong>URL:</strong> <span id="curlUrl"></span>
+                </div>
+                <div class="detail-item">
+                  <strong>Method:</strong> <span id="curlMethod"></span>
+                </div>
+                <div class="detail-item">
+                  <strong>Headers:</strong> <span id="curlHeaders"></span>
+                </div>
+                <div class="detail-item" id="curlBodyItem" style="display: none;">
+                  <strong>Body:</strong> <span id="curlBody"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="curlRuleName">Rule Name</label>
+                <input type="text" id="curlRuleName" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="curlRuleType">Type</label>
+                  <select id="curlRuleType">
+                    <option value="request">Request Only</option>
+                    <option value="response">Response Only</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="curlRuleAction">Action</label>
+                  <select id="curlRuleAction">
+                    <option value="modify">Modify</option>
+                    <option value="block">Block</option>
+                  </select>
+                </div>
+              </div>
+              <div id="curlModificationFields" style="display: none;">
+                <div class="modification-section">
+                  <h4>Request Modifications</h4>
+                  <div class="form-group">
+                    <label for="curlRequestHeaders">Headers (JSON)</label>
+                    <textarea id="curlRequestHeaders" placeholder='{"Content-Type": "application/json"}'></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="curlRequestBody">Body (JSON)</label>
+                    <textarea id="curlRequestBody" placeholder='{"key": "value"}'></textarea>
+                  </div>
+                </div>
+                <div class="modification-section">
+                  <h4>Response Modifications</h4>
+                  <div class="form-group">
+                    <label for="curlResponseHeaders">Headers (JSON)</label>
+                    <textarea id="curlResponseHeaders" placeholder='{"Access-Control-Allow-Origin": "*"}'></textarea>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="addCurlRule">Add Rule from cURL</button>
+            </div>
+          </div>
+        </div>
+       </div>
 
       <div class="section">
         <h2>Active Rules</h2>

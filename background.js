@@ -3,6 +3,7 @@ class APIRequestModifier {
   constructor() {
     this.rules = [];
     this.isEnabled = true;
+    this.capturedRequests = new Map(); // Store captured requests for selection
     this.init();
   }
 
@@ -43,8 +44,92 @@ class APIRequestModifier {
       ["blocking", "responseHeaders"]
     );
 
+    // Capture completed requests for network tab selection
+    chrome.webRequest.onCompleted.addListener(
+      this.captureRequest.bind(this),
+      { urls: ["<all_urls>"] }
+    );
+
     // Listen for storage changes
     chrome.storage.onChanged.addListener(this.handleStorageChange.bind(this));
+  }
+
+  captureRequest(details) {
+    // Store request details for network tab selection
+    this.capturedRequests.set(details.requestId, {
+      id: details.requestId,
+      url: details.url,
+      method: details.method,
+      type: details.type,
+      timestamp: Date.now(),
+      requestHeaders: details.requestHeaders || [],
+      responseHeaders: details.responseHeaders || [],
+      statusCode: details.statusCode,
+      frameId: details.frameId,
+      tabId: details.tabId
+    });
+
+    // Clean up old requests (keep last 100)
+    if (this.capturedRequests.size > 100) {
+      const oldestKey = this.capturedRequests.keys().next().value;
+      this.capturedRequests.delete(oldestKey);
+    }
+  }
+
+  parseCurlCommand(curlCommand) {
+    try {
+      // Basic cURL parsing
+      const lines = curlCommand.split('\n').map(line => line.trim()).filter(line => line);
+      const result = {
+        url: '',
+        method: 'GET',
+        headers: {},
+        body: null
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        
+        if (line.startsWith('curl ')) {
+          // Extract URL from curl command
+          const urlMatch = line.match(/curl\s+['"]?([^'"\s]+)['"]?/);
+          if (urlMatch) {
+            result.url = urlMatch[1];
+          }
+        } else if (line.startsWith('-X ') || line.startsWith('--request ')) {
+          // Extract method
+          const methodMatch = line.match(/-X\s+(\w+)|--request\s+(\w+)/);
+          if (methodMatch) {
+            result.method = methodMatch[1] || methodMatch[2];
+          }
+        } else if (line.startsWith('-H ') || line.startsWith('--header ')) {
+          // Extract headers
+          const headerMatch = line.match(/-H\s+['"]([^:]+):\s*([^'"]+)['"]|--header\s+['"]([^:]+):\s*([^'"]+)['"]/);
+          if (headerMatch) {
+            const key = headerMatch[1] || headerMatch[3];
+            const value = headerMatch[2] || headerMatch[4];
+            result.headers[key] = value;
+          }
+        } else if (line.startsWith('-d ') || line.startsWith('--data ')) {
+          // Extract body data
+          const dataMatch = line.match(/-d\s+['"]([^'"]+)['"]|--data\s+['"]([^'"]+)['"]/);
+          if (dataMatch) {
+            result.body = dataMatch[1] || dataMatch[2];
+          }
+        } else if (line.startsWith('--data-binary ')) {
+          // Extract binary data
+          const dataMatch = line.match(/--data-binary\s+['"]([^'"]+)['"]/);
+          if (dataMatch) {
+            result.body = dataMatch[1];
+          }
+        }
+      }
+
+      return result;
+    } catch (error) {
+      console.error('Error parsing cURL command:', error);
+      return null;
+    }
   }
 
   handleRequest(details) {
@@ -214,6 +299,14 @@ class APIRequestModifier {
     this.isEnabled = enabled;
     await chrome.storage.local.set({ isEnabled: enabled });
   }
+
+  getCapturedRequests() {
+    return Array.from(this.capturedRequests.values());
+  }
+
+  getRequestById(requestId) {
+    return this.capturedRequests.get(requestId);
+  }
 }
 
 // Initialize the API request modifier
@@ -245,5 +338,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ success: true });
       });
       return true;
+    case 'getCapturedRequests':
+      sendResponse({ requests: apiModifier.getCapturedRequests() });
+      break;
+    case 'getRequestById':
+      sendResponse({ request: apiModifier.getRequestById(message.requestId) });
+      break;
+    case 'parseCurl':
+      const parsedCurl = apiModifier.parseCurlCommand(message.curlCommand);
+      sendResponse({ parsed: parsedCurl });
+      break;
   }
 });
