@@ -1,0 +1,27 @@
+{
+  "name": "requestify-nika",
+  "version": "1.0.0",
+  "description": "Powerful Chrome extension for modifying API requests and responses in flight with DevTools integration",
+  "main": "background.js",
+  "scripts": {
+    "build": "echo 'Extension is ready for production'",
+    "package": "zip -r requestify-nika.zip . -x '*.git*' 'node_modules/*' 'package.json' 'package-lock.json' '*.md' 'generate-icons.js'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "api",
+    "request-modification",
+    "devtools",
+    "web-development"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/requestify-nika.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/requestify-nika/issues"
+  },
+  "homepage": "https://github.com/yourusername/requestify-nika#readme"
+}

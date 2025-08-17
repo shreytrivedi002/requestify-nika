@@ -1,0 +1,33 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4285f4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3367d6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#34a853;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2e7d32;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#grad1)" stroke="#ffffff" stroke-width="2"/>
+  
+  <!-- Shield base -->
+  <path d="M64 20 L88 32 L88 56 C88 72 76 88 64 96 C52 88 40 72 40 56 L40 32 Z" fill="url(#grad2)" stroke="#ffffff" stroke-width="1"/>
+  
+  <!-- Shield highlight -->
+  <path d="M64 20 L88 32 L88 56 C88 72 76 88 64 96 C52 88 40 72 40 56 L40 32 Z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Arrow pointing right (incoming request) -->
+  <path d="M25 45 L45 45 L45 35 L55 50 L45 65 L45 55 L25 55 Z" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Arrow pointing left (outgoing response) -->
+  <path d="M103 55 L83 55 L83 65 L73 50 L83 35 L83 45 L103 45 Z" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Center dot -->
+  <circle cx="64" cy="50" r="4" fill="#ffffff"/>
+  
+  <!-- Text "API" -->
+  <text x="64" y="75" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">API</text>
+</svg>

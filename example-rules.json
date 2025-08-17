@@ -1,0 +1,72 @@
+[
+  {
+    "id": "example-1",
+    "name": "Add Auth Header",
+    "urlPattern": "*://api.example.com/*",
+    "type": "request",
+    "action": "modify",
+    "enabled": true,
+    "requestModifications": {
+      "headers": {
+        "Authorization": "Bearer your-token-here",
+        "X-API-Key": "your-api-key"
+      }
+    }
+  },
+  {
+    "id": "example-2",
+    "name": "Block Analytics",
+    "urlPattern": "*://analytics.example.com/*",
+    "type": "request",
+    "action": "block",
+    "enabled": true
+  },
+  {
+    "id": "example-3",
+    "name": "Add CORS Headers",
+    "urlPattern": "*://api.example.com/*",
+    "type": "response",
+    "action": "modify",
+    "enabled": true,
+    "responseModifications": {
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      }
+    }
+  },
+  {
+    "id": "example-4",
+    "name": "Modify Request Body",
+    "urlPattern": "*://api.example.com/users",
+    "type": "request",
+    "action": "modify",
+    "enabled": true,
+    "requestModifications": {
+      "body": {
+        "source": "chrome-extension",
+        "timestamp": "{{timestamp}}"
+      }
+    }
+  },
+  {
+    "id": "example-5",
+    "name": "Mock API Response",
+    "urlPattern": "*://api.example.com/mock/*",
+    "type": "both",
+    "action": "modify",
+    "enabled": true,
+    "requestModifications": {
+      "headers": {
+        "X-Mock-Request": "true"
+      }
+    },
+    "responseModifications": {
+      "headers": {
+        "X-Mock-Response": "true",
+        "Content-Type": "application/json"
+      }
+    }
+  }
+]
